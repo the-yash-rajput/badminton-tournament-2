@@ -1,62 +1,153 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="court">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Badminton Tournament 2.0</title>
 <meta name="description" content="Turtlemint Pune tech office doubles badminton tournament, Saturday 6 February 2027. Register your team by 31 January.">
+<meta name="theme-color" content="#1c58a6">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏸</text></svg>">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Covered+By+Your+Grace&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=JetBrains+Mono:wght@400;500&family=Covered+By+Your+Grace&display=swap">
 <style>
-:root{--court:#007d64;--deep:#002b1c;--ink:#06281c;--white:#fff;--sun:#ffb02e;--sky:#e2faef}
+:root{
+  --volt:#d4ff3a;--volt-hi:#e6ff85;--ink:#0a1310;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:"Bricolage Grotesque",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+/* Court: a blue badminton mat with real white lines */
+[data-theme=court]{--bg:#1c58a6;--deep:#174b8f;--card:#194f97;--raised:#143f7c;--line:rgba(255,255,255,.16);--line2:rgba(255,255,255,.32);
+  --tx:#fff;--tx2:#d6e2f3;--mute:#c5d6ee;--acc:#d4ff3a;--em-tx:#d4ff3a;--em-bg:transparent;--sel:rgba(212,255,58,.14);
+  --cline:rgba(255,255,255,.26);--net:rgba(255,255,255,.5);--shadow:rgba(0,0,0,.3);--trail:#d4ff3a;--speed:rgba(255,255,255,.85);--handle:#fff;--strings:rgba(255,255,255,.6);--btn:#d4ff3a;--btn-hi:#e6ff85;--btn-tx:#0a1310;--obj:#d4ff3a}
+/* Smash (payment) and Paper (rules onward) sit under the Court page */
+[data-theme=paper]{--bg:#f4f0e6;--deep:#ebe5d6;--card:#fbf8f1;--raised:#fff;--line:rgba(20,32,26,.12);--line2:rgba(20,32,26,.26);
+  --tx:#14201a;--tx2:#4a564f;--mute:#5f6a63;--acc:#0f7a46;--em-tx:#14201a;--em-bg:#d4ff3a;--sel:rgba(15,122,70,.08);
+  --cline:rgba(20,32,26,.09);--net:rgba(15,122,70,.4);--shadow:rgba(20,32,26,.16);--trail:#14201a;--speed:rgba(20,32,26,.3);--handle:#14201a;--strings:rgba(15,122,70,.45);--btn:#d4ff3a;--btn-hi:#e6ff85;--btn-tx:#0a1310;--obj:#d4ff3a}
+[data-theme=smash]{--bg:#ff6b2c;--deep:#f25a18;--card:#ff7d45;--raised:#fff1e8;--line:rgba(26,13,6,.16);--line2:rgba(26,13,6,.32);
+  --tx:#1a0d06;--tx2:#4a2613;--mute:#552b14;--acc:#1a0d06;--em-tx:#fff;--em-bg:#1a0d06;--sel:rgba(26,13,6,.1);
+  --cline:rgba(255,255,255,.38);--net:rgba(255,255,255,.65);--shadow:rgba(26,13,6,.25);--trail:#fff;--speed:rgba(255,255,255,.9);--handle:#1a0d06;--strings:rgba(255,255,255,.75);
+  --btn:#1a0d06;--btn-hi:#3a1d0c;--btn-tx:#fff;--obj:#fff}
+[fill="#d4ff3a"]{fill:var(--obj)}[stroke="#d4ff3a"]{stroke:var(--obj)}
+body,header[data-theme],section[data-theme],footer[data-theme]{background-color:var(--bg);color:var(--tx);transition:background-color .3s var(--ease),color .3s var(--ease)}
+em{font-style:normal;color:var(--em-tx);background:var(--em-bg);padding:0 .06em;border-radius:.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;color-scheme:light;background:var(--court);color:var(--white);font:17px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Roboto,system-ui,sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.6vw,46px)}h3{font-size:22px;font-weight:700;letter-spacing:0}p{margin:0;max-width:62ch}
-.band{padding:clamp(44px,6vw,80px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--sun);color:var(--ink);font-weight:600;font-size:18px;text-decoration:none;border-radius:999px}
-.btn:hover{background:#fff}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.03em}
+h3{font-size:20px;line-height:1.25;letter-spacing:0}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.band{padding:clamp(80px,9vw,128px) max(5vw,20px)}
+.in{max-width:1200px;margin:auto}
+.lbl{font:400 12px/16px var(--mono);color:var(--mute);letter-spacing:.01em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* buttons: one primary style, volt, dark text */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;background:var(--btn);color:var(--btn-tx);font:600 17px/1 var(--sans);text-decoration:none;border:0;border-radius:10px;cursor:pointer;transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.btn svg{width:18px;height:18px;transition:transform .18s var(--ease)}
+.btn:hover{background:var(--btn-hi)}.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:scale(.97)}
+
+/* signature: court lines that draw themselves */
+.cl{display:block;height:1px;background:var(--line);transform-origin:left}
+
+/* scroll reveal, only when JS runs so content never hides without it */
+.js [data-r]{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
+.js [data-r].on{opacity:1;transform:none}
+.js [data-r] .cl{transform:scaleX(0);transition:transform 1.1s var(--ease) calc(var(--i,0)*60ms + 120ms)}
+.js [data-r].on .cl{transform:none}
 </style>
 </head>
 <body>
+
 <style>
-.hero{position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(115deg,#fff 0,#e2faef 45%,#b9ecd3)}
-.hero.band{padding-block:0}
-.hero .in{position:relative;z-index:0}
-.counts{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 12px;align-items:end;padding:14px 0 36px;color:#fff}
-.counts::before{content:"";position:absolute;z-index:-1;inset:-40px -100vw 0;background:var(--court);border-top:5px solid #8fd3b8}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-top:14px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}nav b{margin-right:auto;font-size:18px;color:#007d64}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:12px;align-items:end}
-.top>svg{width:100%;display:block;min-height:300px;max-height:calc(100vh - 215px)}
-.say{align-self:center;padding:8px 0 56px}
-h1{font-size:clamp(42px,5.8vw,72px)}
-.hand{font:400 clamp(34px,4vw,48px)/1 "Covered By Your Grace","Segoe Print",cursive;color:#007d64;margin-top:12px}
-.say .lead{font-size:18px;margin:18px 0 26px;max-width:40ch}
-.when{display:flex;flex-wrap:wrap;gap:14px 36px;margin-bottom:26px}
-.when b{display:block;font-size:26px;line-height:1.2;font-weight:900}.when span{font-size:15px}
-.reg p{font-size:15px;font-weight:500}
-.clock{display:flex;gap:8px;margin-top:8px}.clock[hidden]{display:none}
-.clock div{flex:0 1 80px;padding:9px 0 8px;text-align:center;background:#fff;color:var(--ink);border-radius:10px;font-size:13px;line-height:1.3}
-.clock b{display:block;font-size:28px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
-#mclock div{background:var(--deep);color:#fff}
-.hero .btn:hover{background:var(--ink);color:#fff}
-.bird{animation:fly 3.5s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(-14px,12px)}}
-@media(max-width:760px){.counts{grid-template-columns:1fr;padding-top:28px}.counts::before{top:0}.top{grid-template-columns:1fr}.top>svg{order:-1;max-width:220px;min-height:0;max-height:none;margin:8px auto 0}.say{padding:8px 0 44px}nav b{width:100%}nav{gap:0 18px}nav a{font-size:15px}}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;padding:0 max(5vw,20px) 32px;isolation:isolate}
+.court{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.court path{fill:none;stroke:var(--cline);stroke-width:2;animation:draw 1.6s var(--ease) .1s both}
+.court .net{stroke:var(--net);stroke-dasharray:6 10;animation:fade .8s var(--ease) 1s both}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;max-width:1200px;width:100%;margin:0 auto;padding-top:20px;min-height:76px}
+nav .logo{margin-right:auto;font:600 17px/1 var(--sans);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+nav .logo i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:block}
+nav .logo span{color:var(--mute);font-weight:400}
+nav .links a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;margin-left:20px;color:var(--tx2);text-decoration:none;font-size:15px;transition:color .16s var(--ease)}
+nav .links a:hover{color:var(--tx)}
+.top{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;width:100%;padding:16px 0 24px}
+h1{font-size:clamp(48px,6.4vw,96px);font-weight:600;letter-spacing:-.04em;line-height:.95}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;animation:rise .9s var(--ease) both;animation-delay:calc(var(--i)*70ms + 150ms)}
+.hand{position:relative;display:inline-block;margin-top:16px;font:400 clamp(30px,3.4vw,44px)/1 "Covered By Your Grace","Segoe Print",cursive;color:var(--acc);transform:rotate(-3deg);animation:fade .6s var(--ease) .6s both}
+.hand svg{position:absolute;left:0;right:0;bottom:-12px;width:100%;height:14px;overflow:visible}
+.hand path{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;animation:draw .7s var(--ease) .9s both}
+.lead{font-size:19px;line-height:1.55;color:var(--tx2);margin:24px 0 28px;max-width:36ch;animation:up .7s var(--ease) .5s both}
+.when{display:flex;flex-wrap:wrap;gap:16px 40px;margin-bottom:32px;animation:up .7s var(--ease) .6s both}
+.when b{display:block;font-size:24px;line-height:1.2;font-weight:500}
+.say>.btn{animation:up .7s var(--ease) .7s both}
+
+.turtle{display:block;width:100%;padding:0;margin:0;background:none;border:0;cursor:pointer;color:inherit;border-radius:24px}
+.turtle svg{display:block;width:100%;max-height:calc(100svh - 330px);min-height:300px}
+.go .bird{animation:shot .75s cubic-bezier(.2,.8,.2,1) .55s both}
+.go .racket{transform-origin:450px 300px;animation:swing .6s var(--ease) .35s both}
+.go .trail{animation:draw .55s var(--ease) .6s both}
+.go .speed path{animation:draw .5s var(--ease) 1.05s both}
+.go .body{animation:up .8s var(--ease) .1s both}
+.tap{display:block;margin-top:4px;text-align:center}
+
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;animation:up .8s var(--ease) .85s both}
+.board{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:space-between;gap:12px 24px}
+.board p{font-size:15px;color:var(--tx2);max-width:20ch}
+.clock{display:flex;gap:8px}.clock[hidden]{display:none}
+.clock div{width:72px;padding:10px 0 8px;text-align:center;background:var(--raised);border-radius:10px;font:400 12px/16px var(--mono);color:var(--mute);overflow:hidden}
+.clock b{display:block;font:500 32px/1.1 var(--mono);font-variant-numeric:tabular-nums;color:var(--tx)}
+#clock b{color:var(--acc)}
+.sh-d{fill:var(--shadow)}.tr{stroke:var(--trail)}.speed path{stroke:var(--speed)}.hdl{stroke:var(--handle)}.str{stroke:var(--strings)}
+.clock b.tk{animation:tick .45s var(--ease)}
+
+@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes shot{from{opacity:0;transform:translate(430px,-60px) scale(.55)}20%{opacity:1}}
+@keyframes swing{from{transform:rotate(-38deg)}55%{transform:rotate(8deg)}}
+@keyframes tick{from{transform:translateY(-60%);opacity:0}}
+
+@media(max-width:860px){
+  .top{grid-template-columns:1fr;padding-top:32px}
+  .turtle{max-width:340px;margin:8px auto 0}.turtle svg{min-height:0;max-height:none}
+  .counts{grid-template-columns:1fr}
+  nav .links{width:100%;order:3;display:flex;justify-content:space-between}nav .links a{margin:0;padding:0;font-size:14px}
+}
+@media(max-width:1100px){.board{grid-template-columns:1fr}}
+@media(max-width:480px){.clock div{width:auto;flex:1}.board{padding:16px}}
 </style>
-<header class="hero band">
-<div class="in">
-<nav aria-label="Page"><b>Turtlemint Tech, Pune</b><a href="#details">Details</a><a href="#register">Register</a><a href="#last">Last edition</a><a href="#faq">Questions</a></nav>
-<div class="top">
+
+<header class="hero" id="top">
+<svg class="court" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path pathLength="1" d="M40 60H960V540H40Z"/>
+<path pathLength="1" d="M40 100H960M40 500H960"/>
+<path pathLength="1" d="M90 60V540M910 60V540"/>
+<path pathLength="1" d="M380 60V540M620 60V540"/>
+<path pathLength="1" d="M40 300H380M620 300H960"/>
+<path class="net" d="M500 40V560"/>
+</svg>
+
+<nav aria-label="Page">
+<a class="logo" href="#top"><i></i>Turtlemint Tech<span>Pune</span></a>
+<div class="links"><a href="#play">Play</a><a href="#details">Details</a><a href="#register">Register</a><a href="#rules">Rules</a><a href="#last">Last edition</a><a href="#faq">FAQ</a></div>
+</nav>
+
+<div class="top in">
 <div class="say">
-<h1>Badminton Tournament 2.0</h1>
-<div class="hand">Smash, simplified</div>
+<h1><span class="w"><span style="--i:0">Badminton</span></span><br><span class="w"><span style="--i:1">Tournament</span></span> <span class="w"><span style="--i:2"><em>2.0</em></span></span></h1>
+<div class="hand">Smash, simplified<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9C40 3 90 2 198 6"/></svg></div>
 <p class="lead">The Pune tech office is back on court. Close the laptop, find your doubles partner and bring your A‑game.</p>
-<div class="when"><div><b>Sat, 6 Feb 2027</b><span>Tournament day</span></div><div><b>Doubles</b><span>Teams of two</span></div></div>
-<a class="btn" href="#register">Register your team</a>
+<div class="when"><div><b>Sat, 6 Feb 2027</b><span class="lbl">Tournament day</span></div><div><b>Doubles</b><span class="lbl">Teams of two</span></div><div><b>₹800</b><span class="lbl">Per team</span></div></div>
+<a class="btn" href="#register">Register your team<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
+
+<div>
+<button class="turtle go" type="button" aria-label="Replay the smash">
 <svg viewBox="10 36 630 594" role="img" aria-label="A cartoon turtle in a white sweatband smashing a shuttlecock">
 <defs>
 <linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5efe3"/></linearGradient>
@@ -64,17 +155,20 @@ h1{font-size:clamp(42px,5.8vw,72px)}
 <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00906f"/><stop offset="1" stop-color="#00543f"/></linearGradient>
 <g id="q"><path d="M-9 0C-15-120-46-200-40-290-36-330 30-338 40-296 48-205 15-120 9 0Z" fill="url(#f)" stroke="#6fb797" stroke-width="5"/></g>
 <clipPath id="rc"><ellipse rx="62" ry="80"/></clipPath>
+<mask id="tm" maskUnits="userSpaceOnUse"><path class="trail" pathLength="1" d="M548 92C430 20 250 40 96 150" fill="none" stroke="#fff" stroke-width="14"/></mask>
 </defs>
-<ellipse cx="290" cy="606" rx="190" ry="20" fill="#00432f" opacity=".32"/>
-<g class="bird"><g transform="translate(62 158) rotate(52) scale(.36)"><g id="feathers"></g><path d="M-62-128Q0-104 62-128M-88-192Q0-160 88-192" fill="none" stroke="#009f69" stroke-width="12"/><path d="M-46-8H46V26C46 92-46 92-46 26Z" fill="#fff" stroke="#6fb797" stroke-width="5"/><path d="M-48-22H48V8H-48Z" fill="#ffb02e"/></g></g>
-<path d="M262 92Q340 40 430 62M282 122Q350 82 415 92" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<ellipse class="sh-d" cx="290" cy="606" rx="190" ry="20"/>
+<path d="M548 92C430 20 250 40 96 150" class="tr" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16" mask="url(#tm)"/>
+<g class="bird"><g transform="translate(62 158) rotate(52) scale(.36)"><g id="feathers"></g><path d="M-62-128Q0-104 62-128M-88-192Q0-160 88-192" fill="none" stroke="#009f69" stroke-width="12"/><path d="M-46-8H46V26C46 92-46 92-46 26Z" fill="#fff" stroke="#6fb797" stroke-width="5"/><path d="M-48-22H48V8H-48Z" fill="#d4ff3a"/></g></g>
+<g class="speed"><path pathLength="1" d="M262 92Q340 40 430 62M282 122Q350 82 415 92" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="8" stroke-linecap="round"/></g>
+<g class="body">
 <path d="M392 512q66 4 78 40-52 16-96-8Z" fill="#2dbd85"/>
 <ellipse cx="306" cy="414" rx="158" ry="156" fill="url(#sh)"/>
 <g fill="none" stroke="#6fe0ae" stroke-opacity=".55" stroke-width="7"><path d="M400 300 424 352 404 400M424 352 458 368M404 400 430 456 398 520M430 456 460 448M196 300 172 356 150 366M172 356 186 408"/></g>
 <path d="M214 520h64v60h-64ZM322 520h64v60h-64Z" fill="#2dbd85"/>
-<path d="M176 602c0-30 26-40 50-40h54v40ZM314 602v-40h54c26 0 50 12 50 40Z" fill="#fff"/><path d="M176 592h104v14H176ZM314 592h104v14H314Z" fill="#ffb02e"/>
+<path d="M176 602c0-30 26-40 50-40h54v40ZM314 602v-40h54c26 0 50 12 50 40Z" fill="#fff"/><path d="M176 592h104v14H176ZM314 592h104v14H314Z" fill="#d4ff3a"/>
 <ellipse cx="292" cy="420" rx="112" ry="130" fill="#fff6dc"/><path d="M196 372Q292 400 388 372M184 430Q292 460 400 430M200 488Q292 516 384 488M292 292V548" fill="none" stroke="#e5cf98" stroke-width="5"/>
-<g transform="translate(560 128) rotate(32)"><g clip-path="url(#rc)"><ellipse rx="62" ry="80" fill="#fff" fill-opacity=".6"/><path d="M-48-90V90M-32-90V90M-16-90V90M0-90V90M16-90V90M32-90V90M48-90V90M-70-64H70M-70-48H70M-70-32H70M-70-16H70M-70 0H70M-70 16H70M-70 32H70M-70 48H70M-70 64H70" stroke="#7fbfa2" stroke-width="2"/></g><ellipse rx="62" ry="80" fill="none" stroke="#ffb02e" stroke-width="12"/><path d="M0 84V170" stroke="#06281c" stroke-width="9"/><path d="M0 166V238" stroke="#06281c" stroke-width="21" stroke-linecap="round"/></g>
+<g class="racket"><g transform="translate(560 128) rotate(32)"><g clip-path="url(#rc)"><ellipse rx="62" ry="80" fill="#fff" fill-opacity=".14"/><path d="M-48-90V90M-32-90V90M-16-90V90M0-90V90M16-90V90M32-90V90M48-90V90M-70-64H70M-70-48H70M-70-32H70M-70-16H70M-70 0H70M-70 16H70M-70 32H70M-70 48H70M-70 64H70" class="str" stroke-width="2"/></g><ellipse rx="62" ry="80" fill="none" stroke="#d4ff3a" stroke-width="12"/><path class="hdl" d="M0 84V170" stroke-width="9"/><path class="hdl" d="M0 166V238" stroke-width="21" stroke-linecap="round"/></g></g>
 <path d="M378 352Q440 342 448 300" fill="none" stroke="#2dbd85" stroke-width="50" stroke-linecap="round"/><circle cx="450" cy="296" r="31" fill="#4bd09b"/><path d="M432 326 470 336" stroke="#fff" stroke-width="16"/>
 <path d="M206 356Q150 378 128 334" fill="none" stroke="#4bd09b" stroke-width="48" stroke-linecap="round"/>
 <path d="M256 250h76v56q-38 22-76 0Z" fill="#2dbd85"/>
@@ -82,71 +176,152 @@ h1{font-size:clamp(42px,5.8vw,72px)}
 <path d="M190 168Q290 118 390 168L393 198Q290 146 187 198Z" fill="#fff"/><path d="M188 188Q290 136 392 188" fill="none" stroke="#009f69" stroke-width="7"/>
 <circle cx="250" cy="212" r="22" fill="#fff"/><circle cx="318" cy="212" r="22" fill="#fff"/><circle cx="243" cy="208" r="12" fill="#06281c"/><circle cx="311" cy="208" r="12" fill="#06281c"/><circle cx="239" cy="203" r="4" fill="#fff"/><circle cx="307" cy="203" r="4" fill="#fff"/>
 <path d="M248 248Q284 282 322 248Q284 262 248 248Z" fill="#06281c" stroke="#06281c" stroke-width="5" stroke-linejoin="round"/><circle cx="216" cy="242" r="12" fill="#ff9d7a" opacity=".6"/><circle cx="352" cy="242" r="12" fill="#ff9d7a" opacity=".6"/>
+</g>
 </svg>
+</button>
+<span class="lbl tap">Tap the turtle for another smash</span>
 </div>
-<div class="counts">
-<div class="reg"><p id="matl">Time to get match-ready (9 AM start)</p>
-<div class="clock" id="mclock" role="timer" aria-labelledby="matl" hidden><div><b></b>days</div><div><b></b>hours</div><div><b></b>mins</div><div><b></b>secs</div></div></div>
-<div class="reg"><p id="regl">Registration closes at the end of 31 January 2027</p>
-<div class="clock" id="clock" role="timer" aria-labelledby="regl" hidden><div><b></b>days</div><div><b></b>hours</div><div><b></b>mins</div><div><b></b>secs</div></div></div>
-</div></div>
+</div>
+
+<div class="counts in">
+<div class="board"><p id="matl">Match-ready in, 9 AM start</p>
+<div class="clock" id="mclock" role="timer" aria-labelledby="matl" hidden><div><b></b>days</div><div><b></b>hrs</div><div><b></b>min</div><div><b></b>sec</div></div></div>
+<div class="board"><p id="regl">Registration closes at the end of 31 January</p>
+<div class="clock" id="clock" role="timer" aria-labelledby="regl" hidden><div><b></b>days</div><div><b></b>hrs</div><div><b></b>min</div><div><b></b>sec</div></div></div>
+</div>
 </header>
 
 <style>
-#details{background:var(--deep)}#details dt{color:#8fe3bf}
-dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:0}dt{font-weight:500}dd{margin:4px 0 0;font:900 clamp(22px,2.3vw,28px)/1.2 Roboto,system-ui,sans-serif}
-@media(max-width:760px){dl{grid-template-columns:1fr 1fr}dl div:first-child{grid-column:1/-1}}
+#play{padding-top:48px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
+.g-hud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:4px 4px 12px 12px}
+.g-score{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--tx2)}
+.g-score b{display:inline-block;min-width:2ch;text-align:center;font:500 28px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--tx)}
+.g-score b.tk{animation:tick .45s var(--ease)}
+.g-score i{font-style:normal;color:var(--mute)}
+.g-status{flex:1;min-width:200px;font-size:14px;color:var(--tx2)}
+.g-tools{display:flex;gap:4px}
+.g-icon{display:grid;place-items:center;width:40px;height:40px;padding:0;color:var(--tx);background:var(--raised);border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.g-icon:active{transform:scale(.97)}
+.g-icon svg{width:18px;height:18px}.g-icon .off,#gSound[aria-pressed=false] .on,#gPause[aria-pressed=true] .on{display:none}
+#gSound[aria-pressed=false] .off,#gPause[aria-pressed=true] .off{display:block}
+.g-stage{position:relative;overflow:hidden;border-radius:12px;background:var(--deep)}
+#court{display:block;width:100%;touch-action:none;outline:0}
+#court:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+.g-over{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(8,28,60,.38)}
+.g-over[hidden]{display:none}
+.g-card{width:min(420px,100%);padding:24px;background:var(--card);border:1px solid var(--line2);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.28);animation:pop .26s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.g-card h3{margin-top:8px;font-size:26px;letter-spacing:-.02em}
+.g-card p:not(.lbl){margin-top:8px;font-size:15px;color:var(--tx2)}
+.g-seg{display:flex;gap:4px;margin:20px 0;padding:4px;background:var(--raised);border-radius:12px}
+.g-seg button{flex:1;min-height:40px;font:500 15px/1 var(--sans);color:var(--tx2);background:none;border:0;border-radius:8px;cursor:pointer;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.g-seg button[aria-checked=true]{color:var(--tx);background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+.g-keys{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 8px 4px;font-size:13px;color:var(--tx2)}
+kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:4px;padding:0 6px;font:500 12px/1 var(--mono);color:var(--tx);background:var(--raised);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px}
+.g-touch{display:none}
+.touch .g-keys{display:none}
+.touch .g-touch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:12px}
+.g-touch button{min-height:56px;font:500 15px/1 var(--sans);color:var(--tx);background:var(--raised);border:1px solid var(--line);border-radius:12px;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s var(--ease)}
+.g-touch button:active{transform:scale(.96)}
+.g-touch .hit{color:var(--btn-tx);background:var(--btn);border-color:transparent}
+.g-touch p{grid-column:1/-1;font-size:13px;color:var(--tx2);text-align:center}
+.paused #court{filter:saturate(.6) brightness(.85)}
+@media (max-width:639px){
+.game{padding:8px;border-radius:16px}
+.g-hud{padding:4px 4px 8px 8px}.g-score{order:1}.g-tools{order:2;margin-left:auto}.g-status{order:3;flex-basis:100%;min-width:0}
+.g-card{padding:16px}.g-card h3{font-size:20px}.g-card #gText{display:none}.g-seg{margin:12px 0}
+}
+</style>
+<section id="play" class="band" aria-labelledby="playh"><div class="in">
+<div class="head" data-r><h2 id="playh">Warm up against the turtle</h2><p>Real shuttle physics: it slows hard, drops steeply and flips cork-first. First to 11, rally scoring.</p></div>
+<div class="game" data-r style="--i:1">
+<div class="g-hud">
+<div class="g-score" aria-live="polite"><span>You</span><b id="gsL">00</b><i>:</i><b id="gsR">00</b><span>Turtle</span></div>
+<p class="g-status" id="gStatus">Demo rally. Press Play to take over the left turtle</p>
+<div class="g-tools">
+<button class="g-icon" id="gSound" type="button" aria-pressed="true" aria-label="Sound on"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg></span></button>
+<button class="g-icon" id="gPause" type="button" aria-pressed="false" aria-label="Pause"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8V4Z"/></svg></span></button>
+</div>
+</div>
+<div class="g-stage">
+<canvas id="court" tabindex="0" role="img" aria-label="Badminton court with two turtles. Arrow keys move, Up jumps, Space hits, X smashes, Z plays a drop."></canvas>
+<div class="g-over" id="gOver"><div class="g-card" id="gCard">
+<p class="lbl" id="gTag">Turtle rally · first to 11</p>
+<h3 id="gTitle">Take a point off the turtle</h3>
+<p id="gText">You play the left turtle and serve first. Pick how good the other turtle is.</p>
+<div class="g-seg" role="radiogroup" aria-label="Turtle level"><button type="button" role="radio" data-level="rookie" aria-checked="false">Rookie</button><button type="button" role="radio" data-level="pro" aria-checked="true">Pro</button><button type="button" role="radio" data-level="champ" aria-checked="false">Champion</button></div>
+<button class="btn" id="gPlay" type="button">Play<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div></div>
+</div>
+<div class="g-keys"><span><kbd>←</kbd><kbd>→</kbd>move</span><span><kbd>↑</kbd>jump</span><span><kbd>Space</kbd>hit</span><span><kbd>X</kbd>smash</span><span><kbd>Z</kbd>drop or net shot</span><span><kbd>P</kbd>pause</span><span>or move the mouse and click</span></div>
+<div class="g-touch"><button type="button" data-act="jump">Jump</button><button type="button" data-act="drop">Drop</button><button type="button" class="hit" data-act="auto">Hit</button><button type="button" data-act="smash">Smash</button><p>Drag on the court to run, tap it to hit</p></div>
+</div>
+</div></section>
+
+<style>
+#details{background:var(--deep);padding-block:64px}
+#details dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 auto}
+#details dl>div{padding:4px 24px;border-left:1px solid var(--line)}
+#details dl>div:first-child{border-left:0;padding-left:0}
+#details dd{margin:8px 0 0;font-size:clamp(20px,2vw,26px);line-height:1.2;font-weight:500}
+@media(max-width:860px){#details dl{grid-template-columns:1fr 1fr;gap:24px 0}#details dl>div:nth-child(odd){border-left:0;padding-left:0}#details dl>div:first-child{grid-column:1/-1}#details dl>div:nth-child(n+2){border-left:0;padding-left:0}}
 </style>
 <section id="details" class="band" aria-label="Details"><dl class="in">
-<div><dt>Date</dt><dd>Saturday, 6 February</dd></div>
-<div><dt>Entry fee</dt><dd>₹800 per team</dd></div>
-<div><dt>🏆 Prize</dt><dd>To be announced</dd></div>
-<div><dt>Venue</dt><dd>To be announced</dd></div>
-<div><dt>Timing</dt><dd>9 AM</dd></div>
+<div data-r style="--i:0"><dt class="lbl">Date</dt><dd>Saturday, 6 February</dd></div>
+<div data-r style="--i:1"><dt class="lbl">Entry fee</dt><dd>₹800 per team</dd></div>
+<div data-r style="--i:2"><dt class="lbl">Prize</dt><dd>To be announced</dd></div>
+<div data-r style="--i:3"><dt class="lbl">Venue</dt><dd>To be announced</dd></div>
+<div data-r style="--i:4"><dt class="lbl">Timing</dt><dd>9 AM</dd></div>
 </dl></section>
 
 <style>
-#register{background:#fff;color:var(--ink)}
-ol{list-style:none;margin:36px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-ol svg{width:72px;height:72px;display:block;margin-bottom:16px}ol p{margin-top:8px}
-@media(max-width:760px){ol{grid-template-columns:1fr}}
-#register .btn:hover{background:var(--ink);color:#fff}
-.reg-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:start}
-.pay{background:var(--sky);border-radius:16px;padding:24px;text-align:center}
-.pay img{display:block;width:100%;max-width:280px;height:auto;margin:0 auto 16px;border-radius:12px}
-.pay code{display:block;margin:4px 0 12px;font:700 19px/1.3 ui-monospace,Menlo,monospace}
-.pay a{font-weight:500}
-#entry label{display:block;font-weight:500;margin-bottom:18px}
-#entry input[type=text],#entry input[type=tel]{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 14px;font:inherit;color:var(--ink);background:#fff;border:2px solid #9fcfb9;border-radius:10px}
-#entry input:focus-visible{outline:3px solid var(--sun);outline-offset:1px;border-color:var(--court)}
-#entry input:user-invalid{border-color:#c0392b}
-#entry fieldset{border:0;margin:0 0 18px;padding:0}#entry legend{font-weight:500;padding:0;margin-bottom:8px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:48px}
+.head p{color:var(--tx2)}
+.steps{list-style:none;margin:0 0 64px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.steps .n{display:block;margin:20px 0 12px;font:500 14px/1 var(--mono);color:var(--acc)}
+.steps p{margin-top:8px;color:var(--tx2);font-size:16px}
+.reg-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.pay,.formcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.pay{text-align:center;position:sticky;top:24px}
+.pay img{display:block;width:100%;max-width:280px;height:auto;margin:0 auto 20px;border-radius:12px}
+.pay p{margin:auto;color:var(--tx2)}.pay p b{color:var(--tx);font-weight:500}
+.pay code{display:block;margin:8px 0 16px;font:500 19px/1.3 var(--mono);color:var(--tx)}
+.pay a{color:var(--acc);font-size:15px}
+#entry label{display:block;font-size:15px;color:var(--tx2);margin-bottom:20px}
+#entry input[type=text],#entry input[type=tel]{display:block;width:100%;min-height:48px;margin-top:8px;padding:0 14px;font:inherit;font-size:16px;color:var(--tx);background:var(--raised);border:1px solid var(--line);border-radius:10px;transition:border-color .16s var(--ease),background-color .16s var(--ease)}
+#entry input[type=text]:hover,#entry input[type=tel]:hover{border-color:var(--line2)}
+#entry input:focus-visible{outline:0;border-color:var(--acc)}
+#entry input:user-invalid{border-color:#e5484d}
+#entry fieldset{border:0;margin:0 0 20px;padding:0}#entry legend{font-size:15px;color:var(--tx2);padding:0;margin-bottom:8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-#entry .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 16px;border:2px solid #9fcfb9;border-radius:999px;cursor:pointer}
-#entry .opts label:has(:checked){border-color:var(--court);background:var(--sky)}
-#entry .check{display:flex;align-items:center;gap:10px}
-#entry input[type=radio],#entry input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--court)}
+#entry .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 16px;color:var(--tx);background:var(--raised);border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .16s var(--ease)}
+#entry .opts label:active{transform:scale(.97)}
+#entry .opts label:has(:checked){border-color:var(--acc);background:var(--sel)}
+#entry .opts label:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+#entry .check{display:flex;align-items:center;gap:12px;color:var(--tx)}
+#entry input[type=radio],#entry input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--acc)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-#entry button{border:0;cursor:pointer;font-family:inherit}#entry button:disabled{opacity:.6;cursor:wait}
-.small{font-size:14px;margin-top:14px;color:#3d5e52}
-#done{background:var(--sky);border-radius:16px;padding:32px}#done p{margin-top:8px}
-@media(max-width:760px){.reg-form,.row{grid-template-columns:1fr}}
+#entry button:disabled{opacity:.6;cursor:wait}
+.small{font-size:14px;margin-top:16px;color:var(--mute)}
+#done{padding:8px 0}#done h3{font-size:32px;letter-spacing:-.02em}#done p{margin-top:12px;color:var(--tx2)}
+@media(max-width:860px){.steps,.reg-form,.row{grid-template-columns:1fr}.pay{position:static}.steps{gap:8px;margin-bottom:40px}}
 </style>
-<section id="register" class="band"><div class="in">
-<h2>Ship your entry in three steps</h2>
-<ol>
-<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><circle cx="26" cy="27" r="9" fill="#009f69"/><circle cx="47" cy="27" r="9" fill="#007d64"/><path d="M11 58c0-24 30-24 30 0ZM43 58c0-8-2-12-5-15 10-6 24 0 24 15Z" fill="#009f69"/></svg><h3>Pair up and name your team</h3><p>You'll need both players' names, one phone number and your team's combined skill level.</p></li>
-<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><path d="M14 14h18v18H14ZM40 14h18v18H40ZM14 40h18v18H14Z" fill="none" stroke="#009f69" stroke-width="6"/><path d="M40 40h8v8h-8ZM50 50h8v8h-8ZM50 40h8v5h-8ZM40 53h6v5h-6Z" fill="#007d64"/></svg><h3>Pay ₹800 by UPI</h3><p>Scan the QR below or pay to the UPI ID. One payment covers the whole team.</p></li>
-<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><path d="M18 12h36v48H18Z" fill="#fff" stroke="#009f69" stroke-width="5"/><path d="m27 37 7 8 13-17" fill="none" stroke="#007d64" stroke-width="6"/></svg><h3>Commit your entry</h3><p>Fill in the form below with your UPI transaction ID or UTR number and submit. One entry per team.</p></li>
+<section id="register" class="band" data-theme="smash"><div class="in">
+<div class="head" data-r><h2>Ship your entry<br>in three steps</h2><p>One entry per team. Registration closes 31 January.</p></div>
+<ol class="steps">
+<li data-r style="--i:0"><span class="cl"></span><span class="n">01</span><h3>Pair up and name your team</h3><p>You'll need both players' names, one phone number and your team's combined skill level.</p></li>
+<li data-r style="--i:1"><span class="cl"></span><span class="n">02</span><h3>Pay ₹800 by UPI</h3><p>Scan the QR below or pay to the UPI ID. One payment covers the whole team.</p></li>
+<li data-r style="--i:2"><span class="cl"></span><span class="n">03</span><h3>Commit your entry</h3><p>Fill in the form with your UPI transaction ID or UTR number and submit.</p></li>
 </ol>
 <div class="reg-form">
-<div class="pay">
+<div class="pay" data-r>
 <img src="qr.jpg" width="580" height="534" alt="PhonePe UPI QR code for paying the ₹800 team fee">
 <p>Pay <b>₹800 per team</b> to UPI ID</p>
 <code>7374094640@ybl</code>
 <a href="upi://pay?pa=7374094640@ybl&amp;am=800&amp;cu=INR&amp;tn=Badminton%20Tournament%202.0">Pay with a UPI app on this phone</a>
 </div>
-<div>
+<div class="formcard" data-r style="--i:1">
 <!-- ponytail: posts straight to the Google Form so responses land in its existing sheet; no backend. Field names = the form's entry IDs. -->
 <form id="entry" action="https://docs.google.com/forms/d/e/1FAIpQLScaZ4hBzSAdgAsfQZRipjuhFVS_A5lOErP4UiDndKXTtrvDOg/formResponse" method="POST" target="gf">
 <label>Team name<input type="text" name="entry.1241736249" required maxlength="60"></label>
@@ -163,75 +338,160 @@ ol svg{width:72px;height:72px;display:block;margin-bottom:16px}ol p{margin-top:8
 </div></fieldset>
 <label class="check"><input type="checkbox" name="entry.624960948" value="Yes, we have paid ₹800" required>Yes, we have paid ₹800</label>
 <label>UPI transaction ID / UTR number<input type="text" name="entry.1954466042" required maxlength="60" autocomplete="off"></label>
-<button class="btn" type="submit">Submit entry</button>
-<p class="small">Trouble submitting? <a href="https://docs.google.com/forms/d/e/1FAIpQLScaZ4hBzSAdgAsfQZRipjuhFVS_A5lOErP4UiDndKXTtrvDOg/viewform">Use the Google Form instead</a>.</p>
+<button class="btn" type="submit">Submit entry<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="small">Trouble submitting? <a href="https://docs.google.com/forms/d/e/1FAIpQLScaZ4hBzSAdgAsfQZRipjuhFVS_A5lOErP4UiDndKXTtrvDOg/viewform">Use the Google Form instead</a></p>
 </form>
-<div id="done" hidden tabindex="-1" role="status"><h3>You're in! 🏸</h3><p>Your entry has been submitted. We'll share the venue, fixtures and guidelines soon.</p></div>
+<div id="done" hidden tabindex="-1" role="status"><h3>You're in</h3><p>Your entry has been submitted. We'll share the venue, fixtures and guidelines soon.</p></div>
 <iframe name="gf" title="Form submission" hidden></iframe>
 </div>
 </div>
 </div></section>
 
 <style>
-#last{background:var(--court)}
-#last .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:end}
-.nums{display:flex;flex-wrap:wrap;gap:20px 40px;margin-top:28px}.nums b{display:block;font:900 52px/1 Roboto,system-ui,sans-serif}
-.pod{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;text-align:center}
-.pod div{display:flex;flex-direction:column;justify-content:flex-end}.pod strong{font:700 clamp(15px,2vw,20px)/1.2 Roboto,system-ui,sans-serif;padding:0 2px 10px}
-.pod span{display:flex;justify-content:center;padding-top:14px;background:var(--deep);font:900 28px/1 Roboto,system-ui,sans-serif}
-.pod .win span{background:var(--sun);color:var(--ink)}
-@media(max-width:760px){#last .in{grid-template-columns:1fr}}
+#rules{background:var(--deep)}
+#rules .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:48px}
+.rlist{list-style:none;margin:0;padding:0}
+.rlist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.rlist li:last-child{border-bottom:1px solid var(--line)}
+.rlist .mono{font-size:14px;line-height:28px;color:var(--acc)}
+.rlist p{font-size:17px;line-height:28px}
+.conduct{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;position:sticky;top:24px}
+.conduct h3{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.01em}
+.conduct h3 svg{width:20px;height:20px;color:var(--acc);flex:none}
+.conduct>p{margin-top:12px;color:var(--tx2)}
+.conduct ul{margin:20px 0 0;padding:0;list-style:none}
+.conduct li{position:relative;padding:12px 0 12px 20px;border-top:1px solid var(--line);font-size:16px}
+.conduct li::before{content:"";position:absolute;left:0;top:22px;width:8px;height:2px;background:var(--acc)}
+.sendoff{margin-top:64px;font-size:clamp(28px,3.4vw,44px);font-weight:500;line-height:1.15;letter-spacing:-.02em;max-width:28ch}
+.sendoff span{color:var(--tx2)}
+@media(max-width:860px){#rules .grid{grid-template-columns:1fr;gap:32px}.conduct{position:static}}
 </style>
-<section id="last" class="band"><div class="in">
-<div><h2>Team AI has a title to defend</h2><p style="margin-top:16px">Here's how the last edition finished in May 2026.</p>
-<div class="nums"><div><b>12</b>teams</div><div><b>34</b>matches</div><div><b>2</b>courts</div></div></div>
-<div class="pod">
-<div><strong>Winners</strong><span style="height:170px">2nd</span></div>
-<div class="win"><strong>AI</strong><span style="height:230px">1st</span></div>
-<div><strong>The Faulty Serves</strong><span style="height:120px">3rd</span></div>
-<div><strong>Ninja</strong><span style="height:80px">4th</span></div>
+<section id="rules" class="band" data-theme="paper"><div class="in">
+<div class="head" data-r style="margin-bottom:0"><h2>Rules of the court</h2><p>Read these before you register. They apply to every match.</p></div>
+<div class="grid">
+<ol class="rlist">
+<li data-r style="--i:0"><span class="mono">01</span><p>Standard BWF badminton rules will be followed throughout the tournament.</p></li>
+<li data-r style="--i:1"><span class="mono">02</span><p>All teams must report to their assigned court on time. Delayed arrivals may result in a walkover/forfeit.</p></li>
+<li data-r style="--i:2"><span class="mono">03</span><p>A minimum one-match rest slot will be ensured between consecutive matches for every team.</p></li>
+<li data-r style="--i:3"><span class="mono">04</span><p>Players are expected to maintain professionalism, sportsmanship, and respect towards opponents, teammates, organisers, and spectators.</p></li>
+<li data-r style="--i:4"><span class="mono">05</span><p>Any disputes or scheduling conflicts will be resolved by the organiser, and the final decision will be determined through voting and organisational hierarchy.</p></li>
+<li data-r style="--i:5"><span class="mono">06</span><p>The tournament schedule and fixtures must be followed strictly. Organisers reserve the right to make adjustments if required.</p></li>
+<li data-r style="--i:5"><span class="mono">07</span><p>Equipment, courts, and company property should be handled responsibly at all times.</p></li>
+</ol>
+<div class="conduct" data-r style="--i:1">
+<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>Code of conduct</h3>
+<p>This is a friendly company tournament designed to encourage teamwork, engagement, and healthy competition.</p>
+<ul><li>Any form of violence, abusive language, intimidation, aggressive behaviour, or misconduct will lead to immediate disqualification from the tournament.</li><li>Repeated unsportsmanlike conduct may also result in suspension from future badminton events.</li><li>Serious incidents will be formally escalated to HR and management for further action.</li></ul>
+</div>
+</div>
+<p class="sendoff" data-r>Most importantly, compete hard, support your teammates and enjoy the game. <span>Good luck to everyone.</span></p>
+</div></section>
+
+<style>
+#last{background:var(--bg)}
+#last .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:end}
+#last .in>div>p{margin-top:16px;color:var(--tx2)}
+.nums{display:flex;flex-wrap:wrap;gap:24px 48px;margin-top:40px}
+.nums b{display:block;font:500 56px/1 var(--mono);letter-spacing:-.03em}
+.pod{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;text-align:center}
+.pod div{display:flex;flex-direction:column;justify-content:flex-end}
+.pod strong{font-weight:500;font-size:clamp(14px,1.8vw,18px);line-height:1.2;padding:0 4px 12px}
+.pod span{display:flex;justify-content:center;padding-top:16px;background:var(--raised);border-radius:12px 12px 0 0;font:500 20px/1 var(--mono);color:var(--tx2);transform-origin:bottom}
+.pod .win span{background:var(--btn);color:var(--btn-tx)}
+.js .pod span{transform:scaleY(0);transition:transform .9s var(--ease) calc(var(--i)*100ms + 200ms)}
+.js .pod.on span{transform:none}
+@media(max-width:860px){#last .in{grid-template-columns:1fr;gap:48px}}
+</style>
+<section id="last" class="band" data-theme="paper"><div class="in">
+<div data-r><h2>Team AI has a title to defend</h2><p>Here's how the last edition finished in May 2026.</p>
+<div class="nums"><div><b>12</b><span class="lbl">teams</span></div><div><b>34</b><span class="lbl">matches</span></div><div><b>2</b><span class="lbl">courts</span></div></div></div>
+<div class="pod" data-r style="--i:1">
+<div><strong>Winners</strong><span style="height:170px;--i:1">2nd</span></div>
+<div class="win"><strong>AI</strong><span style="height:230px;--i:0">1st</span></div>
+<div><strong>The Faulty Serves</strong><span style="height:120px;--i:2">3rd</span></div>
+<div><strong>Ninja</strong><span style="height:80px;--i:3">4th</span></div>
 </div></div></section>
 
 <style>
-#faq{background:var(--sky);color:var(--ink)}
-#faq .g{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px;margin-top:32px}#faq p{margin-top:6px}
-@media(max-width:760px){#faq .g{grid-template-columns:1fr}}
-footer{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+#faq .g{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:48px}
+#faq details{border-top:1px solid var(--line)}
+#faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;font-size:20px;font-weight:500;cursor:pointer;list-style:none}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary svg{flex:none;width:18px;height:18px;color:var(--mute);transition:transform .2s var(--ease),color .16s var(--ease)}
+#faq details[open] summary svg{transform:rotate(45deg);color:var(--acc)}
+#faq summary:hover svg{color:var(--tx)}
+#faq details p{padding:0 0 24px;color:var(--tx2)}
+#faq details[open] p{animation:up .3s var(--ease)}
+@media(max-width:860px){#faq .g{grid-template-columns:1fr}}
+#faq{background:var(--deep)}
+footer{background:var(--bg)}
+footer .big{font-size:clamp(56px,10vw,144px);font-weight:600;letter-spacing:-.045em;line-height:.92}
+footer .row2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:32px}
+footer .row2 p{color:var(--tx2)}
 </style>
-<section id="faq" class="band"><div class="in"><h2>Good to know</h2><div class="g">
-<div><h3>Do I need to be good?</h3><p>No. First-timers are welcome. The form asks for your team's skill level, from beginner to professional.</p></div>
-<div><h3>Can I come just to watch?</h3><p>Yes. Everyone is welcome, whether you're playing or cheering for your favourite team.</p></div>
-<div><h3>Can I enter solo?</h3><p>No solo commits here. It's a doubles tournament, so find a partner before you register.</p></div>
-<div><h3>When do we get the venue and fixtures?</h3><p>Soon. The venue, fixtures and tournament guidelines are still to be announced.</p></div>
-</div></div></section>
-<footer class="band" style="background:var(--deep)"><div class="in" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;width:100%"><div><h2>See you on court, 6 February</h2><p style="margin-top:10px;color:#8fe3bf">Organised by the Turtlemint tech team, Pune</p></div><a class="btn" href="#register">Register your team</a></div></footer>
+<section id="faq" class="band" data-theme="paper"><div class="in"><h2 data-r>Good to know</h2><div class="g">
+<div>
+<details data-r><summary>Do I need to be good?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. First-timers are welcome. The form asks for your team's skill level, from beginner to professional.</p></details>
+<details data-r><summary>Can I come just to watch?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes. Everyone is welcome, whether you're playing or cheering for your favourite team.</p></details>
+</div><div>
+<details data-r><summary>Can I enter solo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No solo commits here. It's a doubles tournament, so find a partner before you register.</p></details>
+<details data-r><summary>When do we get the venue and fixtures?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Soon. The venue and fixtures are still to be announced. The <a href="#rules">rules and code of conduct</a> are already up.</p></details>
+</div></div></div></section>
 
+<footer class="band" data-theme="paper"><div class="in" data-r>
+<p class="big">See you on court,<br><em>6 February</em></p>
+<span class="cl" style="margin-top:48px"></span>
+<div class="row2"><p>Organised by the Turtlemint tech team, Pune</p><a class="btn" href="#register">Register your team<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></footer>
+
+<style>
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-r],.js [data-r] .cl,.js .pod span{opacity:1;transform:none}
+}
+</style>
 <script>
+document.documentElement.classList.add('js');
 {
 const f=document.getElementById('feathers');
 f.innerHTML=[-30,30,-20,20,-10,10,0].map(a=>`<use href="#q" transform="rotate(${a})"/>`).join('');
+
+// Reveal on scroll, once
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+
+// Tap the turtle to replay the smash
+const t=document.querySelector('.turtle');
+t.addEventListener('click',()=>{t.classList.remove('go');void t.offsetWidth;t.classList.add('go')});
+
 const form=document.getElementById('entry'),done=document.getElementById('done');
 let sent=false;
 // ponytail: site validation = only "required", same as the Google Form, so nothing the form accepts gets blocked here.
-form.addEventListener('submit',()=>{sent=true;const b=form.querySelector('button');b.disabled=true;b.textContent='Submitting…';
+form.addEventListener('submit',()=>{sent=true;const b=form.querySelector('button');b.disabled=true;b.firstChild.textContent='Submitting…';
 // If an extension/network blocks Google, don't hang: point to the Google Form.
-setTimeout(()=>{if(form.hidden)return;sent=false;b.disabled=false;b.textContent='Submit entry';form.querySelector('.small').innerHTML='Couldn\'t reach Google. Please <a href="https://docs.google.com/forms/d/e/1FAIpQLScaZ4hBzSAdgAsfQZRipjuhFVS_A5lOErP4UiDndKXTtrvDOg/viewform">submit via the Google Form</a>.'},12000)});
+setTimeout(()=>{if(form.hidden)return;sent=false;b.disabled=false;b.firstChild.textContent='Submit entry';form.querySelector('.small').innerHTML='Couldn\'t reach Google. Please <a href="https://docs.google.com/forms/d/e/1FAIpQLScaZ4hBzSAdgAsfQZRipjuhFVS_A5lOErP4UiDndKXTtrvDOg/viewform">submit via the Google Form</a>'},12000)});
 // ponytail: Google's reply is cross-origin, so iframe load = "sent"; can't detect a rejected submit. Native `required` covers the common failures.
 document.getElementsByName('gf')[0].addEventListener('load',()=>{if(!sent)return;form.hidden=true;done.hidden=false;done.focus()});
+
 const countdown=(clockId,labelId,iso,doneText,onDone)=>{
 const end=Date.parse(iso),clock=document.getElementById(clockId),cells=clock.querySelectorAll('b');
 let timer;
 const tick=()=>{
 const s=Math.ceil((end-Date.now())/1000);
 if(s<=0){clock.hidden=true;document.getElementById(labelId).textContent=doneText;clearInterval(timer);onDone&&onDone();return}
-[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>{cells[i].textContent=String(v).padStart(2,'0')});
+[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>{
+  const txt=String(v).padStart(2,'0'),c=cells[i];
+  if(c.textContent!==txt){c.textContent=txt;c.classList.remove('tk');void c.offsetWidth;c.classList.add('tk')} // scoreboard roll
+});
 clock.hidden=false};
 timer=setInterval(tick,1000);tick()};
 // India time. Matches start at 9 AM
-countdown('mclock','matl','2027-02-06T09:00:00+05:30','Game on! Matches began on 6 February 2027');
+countdown('mclock','matl','2027-02-06T09:00:00+05:30','Game on. Matches began on 6 February 2027');
 // Registration closes at the end of 31 Jan 2027
-countdown('clock','regl','2027-02-01T00:00:00+05:30','Registration closed on 31 January 2027',()=>{form.hidden=true;done.hidden=false;done.innerHTML='<h3>Registration is closed</h3><p>Entries closed on 31 January 2027. Come and cheer on 6 February!</p>'});
+countdown('clock','regl','2027-02-01T00:00:00+05:30','Registration closed on 31 January 2027',()=>{form.hidden=true;done.hidden=false;done.innerHTML='<h3>Registration is closed</h3><p>Entries closed on 31 January 2027. Come and cheer on 6 February</p>'});
 }
 </script>
+<script src="game.js" defer></script>
 </body>
 </html>
