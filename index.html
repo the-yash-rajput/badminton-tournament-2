@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badminton Tournament 2.0</title>
+<meta name="description" content="Turtlemint Pune tech office doubles badminton tournament, Saturday 6 February 2027. Register your team by 31 January.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏸</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Covered+By+Your+Grace&display=swap">
+<style>
+:root{--court:#007d64;--deep:#002b1c;--ink:#06281c;--white:#fff;--sun:#ffb02e;--sky:#e2faef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--court);color:var(--white);font:17px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Roboto,system-ui,sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,46px)}h3{font-size:22px;font-weight:700;letter-spacing:0}p{margin:0;max-width:62ch}
+.band{padding:clamp(44px,6vw,80px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--sun);color:var(--ink);font-weight:600;font-size:18px;text-decoration:none;border-radius:999px}
+.btn:hover{background:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(115deg,#fff 0,#e2faef 45%,#b9ecd3)}
+.hero.band{padding-block:0}
+.hero .in{position:relative;z-index:0}
+.counts{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 12px;align-items:end;padding:14px 0 36px;color:#fff}
+.counts::before{content:"";position:absolute;z-index:-1;inset:-40px -100vw 0;background:var(--court);border-top:5px solid #8fd3b8}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-top:14px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}nav b{margin-right:auto;font-size:18px;color:#007d64}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:12px;align-items:end}
+.top>svg{width:100%;display:block;min-height:300px;max-height:calc(100vh - 215px)}
+.say{align-self:center;padding:8px 0 56px}
+h1{font-size:clamp(42px,5.8vw,72px)}
+.hand{font:400 clamp(34px,4vw,48px)/1 "Covered By Your Grace","Segoe Print",cursive;color:#007d64;margin-top:12px}
+.say .lead{font-size:18px;margin:18px 0 26px;max-width:40ch}
+.when{display:flex;flex-wrap:wrap;gap:14px 36px;margin-bottom:26px}
+.when b{display:block;font-size:26px;line-height:1.2;font-weight:900}.when span{font-size:15px}
+.reg p{font-size:15px;font-weight:500}
+.clock{display:flex;gap:8px;margin-top:8px}.clock[hidden]{display:none}
+.clock div{flex:0 1 80px;padding:9px 0 8px;text-align:center;background:#fff;color:var(--ink);border-radius:10px;font-size:13px;line-height:1.3}
+.clock b{display:block;font-size:28px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
+#mclock div{background:var(--deep);color:#fff}
+.hero .btn:hover{background:var(--ink);color:#fff}
+.bird{animation:fly 3.5s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(-14px,12px)}}
+@media(max-width:760px){.counts{grid-template-columns:1fr;padding-top:28px}.counts::before{top:0}.top{grid-template-columns:1fr}.top>svg{order:-1;max-width:220px;min-height:0;max-height:none;margin:8px auto 0}.say{padding:8px 0 44px}nav b{width:100%}nav{gap:0 18px}nav a{font-size:15px}}
+</style>
+<header class="hero band">
+<div class="in">
+<nav aria-label="Page"><b>Turtlemint Tech, Pune</b><a href="#details">Details</a><a href="#register">Register</a><a href="#last">Last edition</a><a href="#faq">Questions</a></nav>
+<div class="top">
+<div class="say">
+<h1>Badminton Tournament 2.0</h1>
+<div class="hand">Smash, simplified</div>
+<p class="lead">The Pune tech office is back on court. Close the laptop, find your doubles partner and bring your A‑game.</p>
+<div class="when"><div><b>Sat, 6 Feb 2027</b><span>Tournament day</span></div><div><b>Doubles</b><span>Teams of two</span></div></div>
+<a class="btn" href="https://docs.google.com/forms/d/1PW9SoJpVfS8nBMZ40z9ANkzimOxKhwReTM_NJOicF8U/viewform">Register your team</a>
+</div>
+<svg viewBox="10 36 630 594" role="img" aria-label="A cartoon turtle in a white sweatband smashing a shuttlecock">
+<defs>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5efe3"/></linearGradient>
+<linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fe0ae"/><stop offset="1" stop-color="#2dbd85"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00906f"/><stop offset="1" stop-color="#00543f"/></linearGradient>
+<g id="q"><path d="M-9 0C-15-120-46-200-40-290-36-330 30-338 40-296 48-205 15-120 9 0Z" fill="url(#f)" stroke="#6fb797" stroke-width="5"/></g>
+<clipPath id="rc"><ellipse rx="62" ry="80"/></clipPath>
+</defs>
+<ellipse cx="290" cy="606" rx="190" ry="20" fill="#00432f" opacity=".32"/>
+<g class="bird"><g transform="translate(62 158) rotate(52) scale(.36)"><g id="feathers"></g><path d="M-62-128Q0-104 62-128M-88-192Q0-160 88-192" fill="none" stroke="#009f69" stroke-width="12"/><path d="M-46-8H46V26C46 92-46 92-46 26Z" fill="#fff" stroke="#6fb797" stroke-width="5"/><path d="M-48-22H48V8H-48Z" fill="#ffb02e"/></g></g>
+<path d="M262 92Q340 40 430 62M282 122Q350 82 415 92" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<path d="M392 512q66 4 78 40-52 16-96-8Z" fill="#2dbd85"/>
+<ellipse cx="306" cy="414" rx="158" ry="156" fill="url(#sh)"/>
+<g fill="none" stroke="#6fe0ae" stroke-opacity=".55" stroke-width="7"><path d="M400 300 424 352 404 400M424 352 458 368M404 400 430 456 398 520M430 456 460 448M196 300 172 356 150 366M172 356 186 408"/></g>
+<path d="M214 520h64v60h-64ZM322 520h64v60h-64Z" fill="#2dbd85"/>
+<path d="M176 602c0-30 26-40 50-40h54v40ZM314 602v-40h54c26 0 50 12 50 40Z" fill="#fff"/><path d="M176 592h104v14H176ZM314 592h104v14H314Z" fill="#ffb02e"/>
+<ellipse cx="292" cy="420" rx="112" ry="130" fill="#fff6dc"/><path d="M196 372Q292 400 388 372M184 430Q292 460 400 430M200 488Q292 516 384 488M292 292V548" fill="none" stroke="#e5cf98" stroke-width="5"/>
+<g transform="translate(560 128) rotate(32)"><g clip-path="url(#rc)"><ellipse rx="62" ry="80" fill="#fff" fill-opacity=".6"/><path d="M-48-90V90M-32-90V90M-16-90V90M0-90V90M16-90V90M32-90V90M48-90V90M-70-64H70M-70-48H70M-70-32H70M-70-16H70M-70 0H70M-70 16H70M-70 32H70M-70 48H70M-70 64H70" stroke="#7fbfa2" stroke-width="2"/></g><ellipse rx="62" ry="80" fill="none" stroke="#ffb02e" stroke-width="12"/><path d="M0 84V170" stroke="#06281c" stroke-width="9"/><path d="M0 166V238" stroke="#06281c" stroke-width="21" stroke-linecap="round"/></g>
+<path d="M378 352Q440 342 448 300" fill="none" stroke="#2dbd85" stroke-width="50" stroke-linecap="round"/><circle cx="450" cy="296" r="31" fill="#4bd09b"/><path d="M432 326 470 336" stroke="#fff" stroke-width="16"/>
+<path d="M206 356Q150 378 128 334" fill="none" stroke="#4bd09b" stroke-width="48" stroke-linecap="round"/>
+<path d="M256 250h76v56q-38 22-76 0Z" fill="#2dbd85"/>
+<ellipse cx="290" cy="196" rx="104" ry="94" fill="url(#sk)"/>
+<path d="M190 168Q290 118 390 168L393 198Q290 146 187 198Z" fill="#fff"/><path d="M188 188Q290 136 392 188" fill="none" stroke="#009f69" stroke-width="7"/>
+<circle cx="250" cy="212" r="22" fill="#fff"/><circle cx="318" cy="212" r="22" fill="#fff"/><circle cx="243" cy="208" r="12" fill="#06281c"/><circle cx="311" cy="208" r="12" fill="#06281c"/><circle cx="239" cy="203" r="4" fill="#fff"/><circle cx="307" cy="203" r="4" fill="#fff"/>
+<path d="M248 248Q284 282 322 248Q284 262 248 248Z" fill="#06281c" stroke="#06281c" stroke-width="5" stroke-linejoin="round"/><circle cx="216" cy="242" r="12" fill="#ff9d7a" opacity=".6"/><circle cx="352" cy="242" r="12" fill="#ff9d7a" opacity=".6"/>
+</svg>
+</div>
+<div class="counts">
+<div class="reg"><p id="matl">Time to get match-ready (9 AM start)</p>
+<div class="clock" id="mclock" role="timer" aria-labelledby="matl" hidden><div><b></b>days</div><div><b></b>hours</div><div><b></b>mins</div><div><b></b>secs</div></div></div>
+<div class="reg"><p id="regl">Registration closes at the end of 31 January 2027</p>
+<div class="clock" id="clock" role="timer" aria-labelledby="regl" hidden><div><b></b>days</div><div><b></b>hours</div><div><b></b>mins</div><div><b></b>secs</div></div></div>
+</div></div>
+</header>
+
+<style>
+#details{background:var(--deep)}#details dt{color:#8fe3bf}
+dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin:0}dt{font-weight:500}dd{margin:4px 0 0;font:900 clamp(22px,2.3vw,28px)/1.2 Roboto,system-ui,sans-serif}
+@media(max-width:760px){dl{grid-template-columns:1fr 1fr}dl div:first-child{grid-column:1/-1}}
+</style>
+<section id="details" class="band" aria-label="Details"><dl class="in">
+<div><dt>Date</dt><dd>Saturday, 6 February</dd></div>
+<div><dt>Entry fee</dt><dd>₹800 per team</dd></div>
+<div><dt>🏆 Prize</dt><dd>To be announced</dd></div>
+<div><dt>Venue</dt><dd>To be announced</dd></div>
+<div><dt>Timing</dt><dd>9 AM</dd></div>
+</dl></section>
+
+<style>
+#register{background:#fff;color:var(--ink)}
+ol{list-style:none;margin:36px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+ol svg{width:72px;height:72px;display:block;margin-bottom:16px}ol p{margin-top:8px}
+@media(max-width:760px){ol{grid-template-columns:1fr}}
+#register .btn:hover{background:var(--ink);color:#fff}
+</style>
+<section id="register" class="band"><div class="in">
+<h2>Ship your entry in three steps</h2>
+<ol>
+<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><circle cx="26" cy="27" r="9" fill="#009f69"/><circle cx="47" cy="27" r="9" fill="#007d64"/><path d="M11 58c0-24 30-24 30 0ZM43 58c0-8-2-12-5-15 10-6 24 0 24 15Z" fill="#009f69"/></svg><h3>Pair up and name your team</h3><p>You'll need both players' names, one phone number and your team's combined skill level.</p></li>
+<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><path d="M14 14h18v18H14ZM40 14h18v18H40ZM14 40h18v18H14Z" fill="none" stroke="#009f69" stroke-width="6"/><path d="M40 40h8v8h-8ZM50 50h8v8h-8ZM50 40h8v5h-8ZM40 53h6v5h-6Z" fill="#007d64"/></svg><h3>Pay ₹800 by UPI</h3><p>The payment QR and UPI ID are inside the registration form. One payment covers the whole team.</p></li>
+<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><path d="M18 12h36v48H18Z" fill="#fff" stroke="#009f69" stroke-width="5"/><path d="m27 37 7 8 13-17" fill="none" stroke="#007d64" stroke-width="6"/></svg><h3>Commit your entry</h3><p>Enter the UPI transaction ID or UTR number in the form and submit. One entry per team.</p></li>
+</ol>
+<a class="btn" href="https://docs.google.com/forms/d/1PW9SoJpVfS8nBMZ40z9ANkzimOxKhwReTM_NJOicF8U/viewform">Open the registration form</a>
+</div></section>
+
+<style>
+#last{background:var(--court)}
+#last .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:end}
+.nums{display:flex;flex-wrap:wrap;gap:20px 40px;margin-top:28px}.nums b{display:block;font:900 52px/1 Roboto,system-ui,sans-serif}
+.pod{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;text-align:center}
+.pod div{display:flex;flex-direction:column;justify-content:flex-end}.pod strong{font:700 clamp(15px,2vw,20px)/1.2 Roboto,system-ui,sans-serif;padding:0 2px 10px}
+.pod span{display:flex;justify-content:center;padding-top:14px;background:var(--deep);font:900 28px/1 Roboto,system-ui,sans-serif}
+.pod .win span{background:var(--sun);color:var(--ink)}
+@media(max-width:760px){#last .in{grid-template-columns:1fr}}
+</style>
+<section id="last" class="band"><div class="in">
+<div><h2>Team AI has a title to defend</h2><p style="margin-top:16px">Here's how the last edition finished in May 2026.</p>
+<div class="nums"><div><b>12</b>teams</div><div><b>34</b>matches</div><div><b>2</b>courts</div></div></div>
+<div class="pod">
+<div><strong>Winners</strong><span style="height:170px">2nd</span></div>
+<div class="win"><strong>AI</strong><span style="height:230px">1st</span></div>
+<div><strong>The Faulty Serves</strong><span style="height:120px">3rd</span></div>
+<div><strong>Ninja</strong><span style="height:80px">4th</span></div>
+</div></div></section>
+
+<style>
+#faq{background:var(--sky);color:var(--ink)}
+#faq .g{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px;margin-top:32px}#faq p{margin-top:6px}
+@media(max-width:760px){#faq .g{grid-template-columns:1fr}}
+footer{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+</style>
+<section id="faq" class="band"><div class="in"><h2>Good to know</h2><div class="g">
+<div><h3>Do I need to be good?</h3><p>No. First-timers are welcome. The form asks for your team's skill level, from beginner to professional.</p></div>
+<div><h3>Can I come just to watch?</h3><p>Yes. Everyone is welcome, whether you're playing or cheering for your favourite team.</p></div>
+<div><h3>Can I enter solo?</h3><p>No solo commits here. It's a doubles tournament, so find a partner before you register.</p></div>
+<div><h3>When do we get the venue and fixtures?</h3><p>Soon. The venue, fixtures and tournament guidelines are still to be announced.</p></div>
+</div></div></section>
+<footer class="band" style="background:var(--deep)"><div class="in" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;width:100%"><div><h2>See you on court, 6 February</h2><p style="margin-top:10px;color:#8fe3bf">Organised by the Turtlemint tech team, Pune</p></div><a class="btn" href="https://docs.google.com/forms/d/1PW9SoJpVfS8nBMZ40z9ANkzimOxKhwReTM_NJOicF8U/viewform">Register your team</a></div></footer>
+
+<script>
+{
+const f=document.getElementById('feathers');
+f.innerHTML=[-30,30,-20,20,-10,10,0].map(a=>`<use href="#q" transform="rotate(${a})"/>`).join('');
+const countdown=(clockId,labelId,iso,doneText)=>{
+const end=Date.parse(iso),clock=document.getElementById(clockId),cells=clock.querySelectorAll('b');
+let timer;
+const tick=()=>{
+const s=Math.ceil((end-Date.now())/1000);
+if(s<=0){clock.hidden=true;document.getElementById(labelId).textContent=doneText;clearInterval(timer);return}
+[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>{cells[i].textContent=String(v).padStart(2,'0')});
+clock.hidden=false};
+timer=setInterval(tick,1000);tick()};
+// India time. Matches start at 9 AM
+countdown('mclock','matl','2027-02-06T09:00:00+05:30','Game on! Matches began on 6 February 2027');
+// Registration closes at the end of 31 Jan 2027
+countdown('clock','regl','2027-02-01T00:00:00+05:30','Registration closed on 31 January 2027');
+}
+</script>
+</body>
+</html>
