@@ -55,7 +55,7 @@ h1{font-size:clamp(42px,5.8vw,72px)}
 <div class="hand">Smash, simplified</div>
 <p class="lead">The Pune tech office is back on court. Close the laptop, find your doubles partner and bring your A‑game.</p>
 <div class="when"><div><b>Sat, 6 Feb 2027</b><span>Tournament day</span></div><div><b>Doubles</b><span>Teams of two</span></div></div>
-<a class="btn" href="https://docs.google.com/forms/d/1PW9SoJpVfS8nBMZ40z9ANkzimOxKhwReTM_NJOicF8U/viewform">Register your team</a>
+<a class="btn" href="#register">Register your team</a>
 </div>
 <svg viewBox="10 36 630 594" role="img" aria-label="A cartoon turtle in a white sweatband smashing a shuttlecock">
 <defs>
@@ -111,15 +111,65 @@ ol{list-style:none;margin:36px 0;padding:0;display:grid;grid-template-columns:re
 ol svg{width:72px;height:72px;display:block;margin-bottom:16px}ol p{margin-top:8px}
 @media(max-width:760px){ol{grid-template-columns:1fr}}
 #register .btn:hover{background:var(--ink);color:#fff}
+.reg-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:start}
+.pay{background:var(--sky);border-radius:16px;padding:24px;text-align:center}
+.pay img{display:block;width:100%;max-width:280px;height:auto;margin:0 auto 16px;border-radius:12px}
+.pay code{display:block;margin:4px 0 12px;font:700 19px/1.3 ui-monospace,Menlo,monospace}
+.pay a{font-weight:500}
+#entry label{display:block;font-weight:500;margin-bottom:18px}
+#entry input[type=text],#entry input[type=tel]{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 14px;font:inherit;color:var(--ink);background:#fff;border:2px solid #9fcfb9;border-radius:10px}
+#entry input:focus-visible{outline:3px solid var(--sun);outline-offset:1px;border-color:var(--court)}
+#entry input:user-invalid{border-color:#c0392b}
+#entry fieldset{border:0;margin:0 0 18px;padding:0}#entry legend{font-weight:500;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+#entry .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 16px;border:2px solid #9fcfb9;border-radius:999px;cursor:pointer}
+#entry .opts label:has(:checked){border-color:var(--court);background:var(--sky)}
+#entry .check{display:flex;align-items:center;gap:10px}
+#entry input[type=radio],#entry input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--court)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#entry button{border:0;cursor:pointer;font-family:inherit}#entry button:disabled{opacity:.6;cursor:wait}
+.small{font-size:14px;margin-top:14px;color:#3d5e52}
+#done{background:var(--sky);border-radius:16px;padding:32px}#done p{margin-top:8px}
+@media(max-width:760px){.reg-form,.row{grid-template-columns:1fr}}
 </style>
 <section id="register" class="band"><div class="in">
 <h2>Ship your entry in three steps</h2>
 <ol>
 <li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><circle cx="26" cy="27" r="9" fill="#009f69"/><circle cx="47" cy="27" r="9" fill="#007d64"/><path d="M11 58c0-24 30-24 30 0ZM43 58c0-8-2-12-5-15 10-6 24 0 24 15Z" fill="#009f69"/></svg><h3>Pair up and name your team</h3><p>You'll need both players' names, one phone number and your team's combined skill level.</p></li>
-<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><path d="M14 14h18v18H14ZM40 14h18v18H40ZM14 40h18v18H14Z" fill="none" stroke="#009f69" stroke-width="6"/><path d="M40 40h8v8h-8ZM50 50h8v8h-8ZM50 40h8v5h-8ZM40 53h6v5h-6Z" fill="#007d64"/></svg><h3>Pay ₹800 by UPI</h3><p>The payment QR and UPI ID are inside the registration form. One payment covers the whole team.</p></li>
-<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><path d="M18 12h36v48H18Z" fill="#fff" stroke="#009f69" stroke-width="5"/><path d="m27 37 7 8 13-17" fill="none" stroke="#007d64" stroke-width="6"/></svg><h3>Commit your entry</h3><p>Enter the UPI transaction ID or UTR number in the form and submit. One entry per team.</p></li>
+<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><path d="M14 14h18v18H14ZM40 14h18v18H40ZM14 40h18v18H14Z" fill="none" stroke="#009f69" stroke-width="6"/><path d="M40 40h8v8h-8ZM50 50h8v8h-8ZM50 40h8v5h-8ZM40 53h6v5h-6Z" fill="#007d64"/></svg><h3>Pay ₹800 by UPI</h3><p>Scan the QR below or pay to the UPI ID. One payment covers the whole team.</p></li>
+<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#cbe9db"/><path d="M18 12h36v48H18Z" fill="#fff" stroke="#009f69" stroke-width="5"/><path d="m27 37 7 8 13-17" fill="none" stroke="#007d64" stroke-width="6"/></svg><h3>Commit your entry</h3><p>Fill in the form below with your UPI transaction ID or UTR number and submit. One entry per team.</p></li>
 </ol>
-<a class="btn" href="https://docs.google.com/forms/d/1PW9SoJpVfS8nBMZ40z9ANkzimOxKhwReTM_NJOicF8U/viewform">Open the registration form</a>
+<div class="reg-form">
+<div class="pay">
+<img src="qr.jpg" width="580" height="534" alt="PhonePe UPI QR code for paying the ₹800 team fee">
+<p>Pay <b>₹800 per team</b> to UPI ID</p>
+<code>7374094640@ybl</code>
+<a href="upi://pay?pa=7374094640@ybl&amp;am=800&amp;cu=INR&amp;tn=Badminton%20Tournament%202.0">Pay with a UPI app on this phone</a>
+</div>
+<div>
+<!-- ponytail: posts straight to the Google Form so responses land in its existing sheet; no backend. Field names = the form's entry IDs. -->
+<form id="entry" action="https://docs.google.com/forms/d/e/1FAIpQLScaZ4hBzSAdgAsfQZRipjuhFVS_A5lOErP4UiDndKXTtrvDOg/formResponse" method="POST" target="gf">
+<label>Team name<input type="text" name="entry.1241736249" required maxlength="60"></label>
+<div class="row">
+<label>Player 1 name<input type="text" name="entry.1537559456" required maxlength="60" autocomplete="name"></label>
+<label>Player 2 name<input type="text" name="entry.1810424801" required maxlength="60"></label>
+</div>
+<label>Phone number (any one member)<input type="tel" name="entry.2004808248" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
+<fieldset><legend>Combined skill level of your team</legend><div class="opts">
+<label><input type="radio" name="entry.1445060142" value="Beginner" required>Beginner</label>
+<label><input type="radio" name="entry.1445060142" value="Intermediate">Intermediate</label>
+<label><input type="radio" name="entry.1445060142" value="Advanced">Advanced</label>
+<label><input type="radio" name="entry.1445060142" value="Professional">Professional</label>
+</div></fieldset>
+<label class="check"><input type="checkbox" name="entry.624960948" value="Yes, we have paid ₹800" required>Yes, we have paid ₹800</label>
+<label>UPI transaction ID / UTR number<input type="text" name="entry.1954466042" required maxlength="60" autocomplete="off"></label>
+<button class="btn" type="submit">Submit entry</button>
+<p class="small">Trouble submitting? <a href="https://docs.google.com/forms/d/e/1FAIpQLScaZ4hBzSAdgAsfQZRipjuhFVS_A5lOErP4UiDndKXTtrvDOg/viewform">Use the Google Form instead</a>.</p>
+</form>
+<div id="done" hidden tabindex="-1" role="status"><h3>You're in! 🏸</h3><p>Your entry has been submitted. We'll share the venue, fixtures and guidelines soon.</p></div>
+<iframe name="gf" title="Form submission" hidden></iframe>
+</div>
+</div>
 </div></section>
 
 <style>
@@ -154,25 +204,33 @@ footer{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:s
 <div><h3>Can I enter solo?</h3><p>No solo commits here. It's a doubles tournament, so find a partner before you register.</p></div>
 <div><h3>When do we get the venue and fixtures?</h3><p>Soon. The venue, fixtures and tournament guidelines are still to be announced.</p></div>
 </div></div></section>
-<footer class="band" style="background:var(--deep)"><div class="in" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;width:100%"><div><h2>See you on court, 6 February</h2><p style="margin-top:10px;color:#8fe3bf">Organised by the Turtlemint tech team, Pune</p></div><a class="btn" href="https://docs.google.com/forms/d/1PW9SoJpVfS8nBMZ40z9ANkzimOxKhwReTM_NJOicF8U/viewform">Register your team</a></div></footer>
+<footer class="band" style="background:var(--deep)"><div class="in" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;width:100%"><div><h2>See you on court, 6 February</h2><p style="margin-top:10px;color:#8fe3bf">Organised by the Turtlemint tech team, Pune</p></div><a class="btn" href="#register">Register your team</a></div></footer>
 
 <script>
 {
 const f=document.getElementById('feathers');
 f.innerHTML=[-30,30,-20,20,-10,10,0].map(a=>`<use href="#q" transform="rotate(${a})"/>`).join('');
-const countdown=(clockId,labelId,iso,doneText)=>{
+const form=document.getElementById('entry'),done=document.getElementById('done');
+let sent=false;
+// ponytail: site validation = only "required", same as the Google Form, so nothing the form accepts gets blocked here.
+form.addEventListener('submit',()=>{sent=true;const b=form.querySelector('button');b.disabled=true;b.textContent='Submitting…';
+// If an extension/network blocks Google, don't hang: point to the Google Form.
+setTimeout(()=>{if(form.hidden)return;sent=false;b.disabled=false;b.textContent='Submit entry';form.querySelector('.small').innerHTML='Couldn\'t reach Google. Please <a href="https://docs.google.com/forms/d/e/1FAIpQLScaZ4hBzSAdgAsfQZRipjuhFVS_A5lOErP4UiDndKXTtrvDOg/viewform">submit via the Google Form</a>.'},12000)});
+// ponytail: Google's reply is cross-origin, so iframe load = "sent"; can't detect a rejected submit. Native `required` covers the common failures.
+document.getElementsByName('gf')[0].addEventListener('load',()=>{if(!sent)return;form.hidden=true;done.hidden=false;done.focus()});
+const countdown=(clockId,labelId,iso,doneText,onDone)=>{
 const end=Date.parse(iso),clock=document.getElementById(clockId),cells=clock.querySelectorAll('b');
 let timer;
 const tick=()=>{
 const s=Math.ceil((end-Date.now())/1000);
-if(s<=0){clock.hidden=true;document.getElementById(labelId).textContent=doneText;clearInterval(timer);return}
+if(s<=0){clock.hidden=true;document.getElementById(labelId).textContent=doneText;clearInterval(timer);onDone&&onDone();return}
 [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>{cells[i].textContent=String(v).padStart(2,'0')});
 clock.hidden=false};
 timer=setInterval(tick,1000);tick()};
 // India time. Matches start at 9 AM
 countdown('mclock','matl','2027-02-06T09:00:00+05:30','Game on! Matches began on 6 February 2027');
 // Registration closes at the end of 31 Jan 2027
-countdown('clock','regl','2027-02-01T00:00:00+05:30','Registration closed on 31 January 2027');
+countdown('clock','regl','2027-02-01T00:00:00+05:30','Registration closed on 31 January 2027',()=>{form.hidden=true;done.hidden=false;done.innerHTML='<h3>Registration is closed</h3><p>Entries closed on 31 January 2027. Come and cheer on 6 February!</p>'});
 }
 </script>
 </body>
